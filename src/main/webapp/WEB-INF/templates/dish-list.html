@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:layout="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Thực đơn nhà hàng</title>
+    <style>
+        .out-of-stock{color: red;font-weight:bold;}
+        .in-stock{color: green;}
+        table{width: 80%; border-collapse: collapse;margin:20px 0;}
+        th,td {border: 1px solid #ddd;padding: 10px;text-align: left;}
+        .empty-msg { color: #666; font-style: italic; font-size: 1.2em; }
+    </style>
+</head>
+<body>
+
+<div layout:decorate="~{layout}">
+    <section layout:fragment="content">
+        <p th:if="${errorMessage}" style="color: red; font-weight: bold;" th:text="${errorMessage}"></p>
+
+        <h1>Danh sách thực đơn</h1>
+
+        <div th:if="${#lists.isEmpty(dishes)}" class="empty-msg">
+            <p>Hiện tại nhà hàng đang cập nhật thực đơn, vui lòng quay lại sau.</p>
+        </div>
+
+        <table th:unless="${#lists.isEmpty(dishes)}">
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên món ăn</th>
+                <th>Giá</th>
+                <th>Trạng thái</th>
+                <th>Hành động</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="dish : ${dishes}">
+                <td th:text="${dish.id}">1</td>
+                <td th:text="${dish.name}">Tên món mẫu</td>
+                <td th:text="${#numbers.formatDecimal(dish.price, 0, 'COMMA', 0, 'POINT')}">0</td>
+                <td>
+                    <span th:if="${dish.isAvailable}" class="in-stock">Còn hàng</span>
+                    <span th:unless="${dish.isAvailable}" class="out-of-stock">Hết hàng</span>
+                </td>
+                <td>
+                    <a th:href="@{/bai3/edit/{id}(id=${dish.id})}">Chỉnh sửa</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</div>
+</body>
+</html>

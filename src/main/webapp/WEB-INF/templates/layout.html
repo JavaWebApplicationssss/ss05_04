@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <title>Nhà hàng Restaurant App</title>
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}">
+</head>
+<body>
+<header>
+    <img th:src="@{/resources/images/logo.png}" alt="Logo">
+    <nav>
+        <a th:href="@{/bai2/dishes}">Thực đơn</a> |
+        <a th:href="@{/bai4/about}">Liên hệ</a>
+    </nav>
+</header>
+
+<main layout:fragment="content">
+    <p>Nội dung mặc định nếu trang con không điền gì vào.</p>
+</main>
+
+<footer>
+    <p>Địa chỉ: 123 Đường ABC, Việt Nam | Hotline: 1900 xxxx</p>
+</footer>
+</body>
+</html>
